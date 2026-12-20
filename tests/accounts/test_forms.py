@@ -5,7 +5,6 @@ from accounts.models import User
 
 
 class TestEmployeeRegistrationForm(TestCase):
-    fixtures = ["accounts_initial_data.json"]
 
     def setUp(self) -> None:
         self.valid_user = {
@@ -67,7 +66,6 @@ class TestEmployeeRegistrationForm(TestCase):
 
 
 class TestEmployerRegistrationForm(TestCase):
-    fixtures = ["accounts_initial_data.json"]
 
     def setUp(self) -> None:
         self.valid_user = {
