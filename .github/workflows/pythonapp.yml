@@ -21,7 +21,7 @@ jobs:
         pip install -r requirements.txt
     - name: Run black code formatter
       run: |
-        black --check --exclude='./*/migrations/' ./
+        black --check --exclude="(venv|migrations)" ./
     - name: Run tests
       run: |
         python manage.py collectstatic

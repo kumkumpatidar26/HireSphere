@@ -53,9 +53,7 @@ class TestCommonApiViews(APITestCase):
 
     def test_search_api_view(self):
         url = reverse("jobs-api:search")
-        response = self.client.get(
-            url, {"location": "Dhaka", "position": "Software Engineer"}
-        )
+        response = self.client.get(url, {"location": "Dhaka", "position": "Software Engineer"})
         self.assertEqual(response.status_code, status.HTTP_200_OK)
 
     def test_search_api_view_filter_by_category(self):
@@ -193,9 +191,7 @@ class TestEmployerApiViews(APITestCase):
         self.assertEqual(len(response.json()), 0)
 
     def test_applicants_per_job_list_api_view(self):
-        url = reverse(
-            "jobs-api:employer-applicants-per-job-list", kwargs={"job_id": self.job.id}
-        )
+        url = reverse("jobs-api:employer-applicants-per-job-list", kwargs={"job_id": self.job.id})
         response = self.client.get(url)
         self.assertEqual(response.status_code, status.HTTP_401_UNAUTHORIZED)
 

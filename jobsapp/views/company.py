@@ -97,4 +97,3 @@ class CompanyUpdateView(UpdateView):
     def form_valid(self, form):
         messages.success(self.request, "Company profile updated successfully!")
         return super(CompanyUpdateView, self).form_valid(form)
-

@@ -26,9 +26,7 @@ class JobFactory(factory.django.DjangoModelFactory):
     location = factory.Faker("city")
     salary = factory.Faker("random_int", min=1000, max=100000)
     type = factory.Faker("random_element", elements=[choice[0] for choice in JobType.choices])
-    application_deadline = factory.LazyFunction(
-        lambda: timezone.now() + timedelta(days=random.randint(1, 30))
-    )
+    application_deadline = factory.LazyFunction(lambda: timezone.now() + timedelta(days=random.randint(1, 30)))
     category = factory.SubFactory(CategoryFactory)
     company = factory.SubFactory(CompanyFactory)
     user = factory.SelfAttribute("company.user")

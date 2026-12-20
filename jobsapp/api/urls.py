@@ -55,8 +55,16 @@ urlpatterns = [
                 path("companies/", EmployerCompanyListCreateAPIView.as_view(), name="employer-companies"),
                 path("companies/<int:pk>/", EmployerCompanyDetailAPIView.as_view(), name="employer-company-detail"),
                 path("applicants/", ApplicantsListAPIView.as_view(), name="employer-applicants-list"),
-                path("applicants/<int:job_id>/", ApplicantsPerJobListAPIView.as_view(), name="employer-applicants-per-job-list"),
-                path("applicants/<int:applicant_id>/<int:status_code>/update/", UpdateApplicantStatusAPIView.as_view(), name="employer-update-applicant-status"),
+                path(
+                    "applicants/<int:job_id>/",
+                    ApplicantsPerJobListAPIView.as_view(),
+                    name="employer-applicants-per-job-list",
+                ),
+                path(
+                    "applicants/<int:applicant_id>/<int:status_code>/update/",
+                    UpdateApplicantStatusAPIView.as_view(),
+                    name="employer-update-applicant-status",
+                ),
             ]
         ),
     ),

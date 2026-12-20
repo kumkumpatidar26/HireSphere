@@ -17,11 +17,7 @@ class CompanyPagination(PageNumberPagination):
 
 class JobViewSet(viewsets.ReadOnlyModelViewSet):
     serializer_class = JobSerializer
-    queryset = (
-        Job.objects.unfilled()
-        .select_related("company", "user", "category")
-        .prefetch_related("tags")
-    )
+    queryset = Job.objects.unfilled().select_related("company", "user", "category").prefetch_related("tags")
     permission_classes = [AllowAny]
     pagination_class = JobPagination
 
@@ -70,11 +66,7 @@ class SearchApiView(ListAPIView):
     permission_classes = [AllowAny]
 
     def get_queryset(self):
-        qs = (
-            Job.objects.unfilled()
-            .select_related("company", "user", "category")
-            .prefetch_related("tags")
-        )
+        qs = Job.objects.unfilled().select_related("company", "user", "category").prefetch_related("tags")
         location = self.request.GET.get("location")
         position = self.request.GET.get("position")
         category = self.request.GET.get("category")

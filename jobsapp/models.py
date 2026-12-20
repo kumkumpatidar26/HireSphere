@@ -61,7 +61,9 @@ class Company(models.Model):
     industry = models.CharField(max_length=100, blank=True, null=True)
     headquarters = models.CharField(max_length=150, blank=True, null=True)
     size = models.CharField(choices=CompanySize.choices, max_length=20, blank=True)
-    culture_benefits = models.TextField(blank=True, null=True, help_text="Describe company culture, benefits, and perks")
+    culture_benefits = models.TextField(
+        blank=True, null=True, help_text="Describe company culture, benefits, and perks"
+    )
     is_verified = models.BooleanField(default=False)
     featured = models.BooleanField(default=False, help_text="Feature this company on the homepage")
     created_at = models.DateTimeField(default=timezone.now)

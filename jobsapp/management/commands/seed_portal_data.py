@@ -365,9 +365,7 @@ class Command(BaseCommand):
                 responsibilities=(
                     "Build high-quality features, collaborate with team members, and improve system reliability."
                 ),
-                requirements=(
-                    "Strong communication, practical problem-solving, and relevant professional experience."
-                ),
+                requirements=("Strong communication, practical problem-solving, and relevant professional experience."),
                 location=random.choice(location_pool),
                 type=random.choice(JobType.values),
                 workplace_type=random.choice(WorkplaceType.values),

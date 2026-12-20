@@ -23,9 +23,9 @@ class HomeView(ListView):
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
-        context["trendings"] = self.model.objects.unfilled(
-            created_at__month=timezone.now().month
-        ).select_related("company", "category")[:3]
+        context["trendings"] = self.model.objects.unfilled(created_at__month=timezone.now().month).select_related(
+            "company", "category"
+        )[:3]
         context["live_jobs_count"] = self.model.objects.unfilled().count()
         context["companies_count"] = Company.objects.count()
         context["candidates_count"] = User.objects.filter(role="employee").count()
@@ -68,7 +68,12 @@ class JobListView(ListView):
     paginate_by = 5
 
     def get_queryset(self):
-        qs = self.model.objects.unfilled().select_related("company", "category").prefetch_related("tags").order_by("-created_at")
+        qs = (
+            self.model.objects.unfilled()
+            .select_related("company", "category")
+            .prefetch_related("tags")
+            .order_by("-created_at")
+        )
         category = self.request.GET.get("category")
         if category:
             qs = qs.filter(category_id=category)
